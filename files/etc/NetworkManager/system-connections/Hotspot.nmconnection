@@ -12,6 +12,7 @@ ssid=astroberry
 
 [wifi-security]
 key-mgmt=wpa-psk
+proto=rsn;
 psk=astroberry
 
 [ipv4]
