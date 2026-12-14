@@ -88,14 +88,14 @@ EOF
     # Implement divert and symlink - https://wiki.debian.org/ConfigPackages
 
     # We cannot symlink on fat32 so we use mv instead
-    [ -e /boot/firmware/meta-data ] && mv /boot/firmware/meta-data /boot/firmware/meta-data.distrib || true
-    [ -e /boot/firmware/meta-data.astroberry ] && cp /boot/firmware/meta-data.astroberry /boot/firmware/meta-data || true
+    [ -e /boot/firmware/meta-data -a ! -e /boot/firmware/meta-data.distrib ] && mv /boot/firmware/meta-data /boot/firmware/meta-data.distrib || true
+    [ -e /usr/lib/astroberry/meta-data.astroberry -a ! -e /boot/firmware/meta-data ] && cp /usr/lib/astroberry/meta-data.astroberry /boot/firmware/meta-data || true
 
-    [ -e /boot/firmware/user-data ] && mv /boot/firmware/user-data /boot/firmware/user-data.distrib || true
-    [ -e /boot/firmware/user-data.astroberry ] && cp /boot/firmware/user-data.astroberry /boot/firmware/user-data || true
+    [ -e /boot/firmware/user-data -a ! -e /boot/firmware/user-data.distrib ] && mv /boot/firmware/user-data /boot/firmware/user-data.distrib || true
+    [ -e /usr/lib/astroberry/user-data.astroberry -a ! -e /boot/firmware/user-data ] && cp /usr/lib/astroberry/user-data.astroberry /boot/firmware/user-data || true
 
-    [ -e /boot/firmware/network-config ] && mv /boot/firmware/network-config /boot/firmware/network-config.distrib || true
-    [ -e /boot/firmware/network-config.astroberry ] && cp /boot/firmware/network-config.astroberry /boot/firmware/network-config || true
+    [ -e /boot/firmware/network-config -a ! -e /boot/firmware/network-config.distrib ] && mv /boot/firmware/network-config /boot/firmware/network-config.distrib || true
+    [ -e /usr/lib/astroberry/network-config.astroberry -a ! -e /boot/firmware/network-config.distrib ] && cp /usr/lib/astroberry/network-config.astroberry /boot/firmware/network-config || true
 
     # Use dpkg-divert for regular filesystem files
     dpkg-divert --add --package astroberry-os-sysmod --rename --divert /etc/samba/smb.conf.distrib /etc/samba/smb.conf || true
